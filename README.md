@@ -4,7 +4,7 @@
 
 Курсовая работа по теме № 7. Мельников Василий Евгеньевич, ИБ-2514.
 
-[Скачать проект для Windows x64](https://github.com/babab0ey/anticafe/releases/download/v1.0/anticafe-windows-x64.zip) · [Скачать отчёт Word](https://github.com/babab0ey/anticafe/releases/download/v1.0/anticafe-report.docx)
+[Скачать проект для Windows x64](https://github.com/babab0ey/anticafe/releases/download/v1.0/anticafe-windows-x64.zip) · [Скачать актуальный отчёт Word](https://raw.githubusercontent.com/babab0ey/anticafe/main/report/anticafe-report.docx)
 
 ## Запуск готового приложения
 
@@ -40,7 +40,7 @@ java -jar dist/anticafe.jar --cli --data demo
 java -jar build/libs/anticafe.jar
 ```
 
-Для запуска отдельных задач предусмотрены `.\gradlew.bat test` и `.\gradlew.bat javadoc`. На Linux или macOS x64 аналогичная команда — `./gradlew clean build` при наличии подходящей графической среды. Сборка подбирает нативные библиотеки JavaFX для системы, на которой выполняется Gradle. Переданный готовый JAR содержит нативные библиотеки Windows x64.
+Для запуска отдельных задач предусмотрены `.\gradlew.bat test` и `.\gradlew.bat javadoc`. На Linux x64 и macOS (Intel и Apple Silicon) соберите проект командой `./gradlew clean build`. Gradle подберёт библиотеки JavaFX для вашей ОС и архитектуры JDK. Для запуска окна выполните `java -jar build/libs/anticafe.jar` в графической среде. В готовом `dist/anticafe.jar` нативные библиотеки JavaFX предназначены для Windows x64.
 
 ## Файлы комплекта
 
