@@ -1,0 +1,25 @@
+// В указателях JavaDoc 16 и 17 некоторые ссылки ведут к неполному имени пакета.
+// Используем идентификатор раздела и имя класса, записанные самим генератором.
+tasks.named('javadoc', Javadoc) {
+    doLast {
+        def constants = new File(destinationDir, 'constant-values.html')
+        def contents = constants.getText('UTF-8')
+        if (contents.contains('id="ru.spbgut.anticafe"') && contents.contains('href="#ru.spbgut"')) {
+            constants.setText(contents.replace('href="#ru.spbgut"', 'href="#ru.spbgut.anticafe"'), 'UTF-8')
+        }
+
+        def index = new File(destinationDir, 'index-all.html')
+        def incomplete = 'href="./ru/spbgut/anticafe/#param-'
+        if (index.getText('UTF-8').contains(incomplete)) {
+            String owner = null
+            def fixed = index.readLines('UTF-8').collect { line ->
+                if (line.startsWith('<dt>')) {
+                    def link = line =~ /href="([^"#]+\.html)#/
+                    owner = link.find() ? link.group(1) : null
+                }
+                return owner == null ? line : line.replace(incomplete, 'href="' + owner + '#param-')
+            }
+            index.setText(fixed.join(System.lineSeparator()) + System.lineSeparator(), 'UTF-8')
+        }
+    }
+}

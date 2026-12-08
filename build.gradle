@@ -1,0 +1,59 @@
+plugins {
+    id 'application'
+}
+
+group = 'ru.spbgut'
+version = '1.0'
+
+repositories { mavenCentral() }
+
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def arm = ['aarch64', 'arm64'].contains(System.getProperty('os.arch').toLowerCase(Locale.ROOT))
+def osFamily = os.contains('windows') ? 'win' : (os.contains('mac') ? 'mac' : 'linux')
+def fxPlatform = osFamily + (arm ? '-aarch64' : '')
+
+dependencies {
+    ['base', 'graphics', 'controls'].each { component ->
+        implementation("org.openjfx:javafx-$component:17.0.16:$fxPlatform") { transitive = false }
+    }
+    implementation 'org.apache.logging.log4j:log4j-api:2.25.3'
+    runtimeOnly 'org.apache.logging.log4j:log4j-core:2.25.3'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application { mainClass = 'ru.spbgut.anticafe.Main' }
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 16
+    options.encoding = 'UTF-8'
+}
+
+test { useJUnitPlatform() }
+
+javadoc {
+    // The argument file uses Gradle's platform encoding. Source files and HTML use UTF-8.
+    options.jFlags '-Dfile.encoding=' + java.nio.charset.Charset.defaultCharset().name()
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.locale = 'ru'
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+    options.addBooleanOption('Xdoclint:all', true)
+    options.addBooleanOption('Werror', true)
+    options.addBooleanOption('notimestamp', true)
+    title = 'Антикафе — документация приложения'
+}
+
+jar {
+    archiveFileName = 'anticafe.jar'
+    manifest { attributes 'Main-Class': application.mainClass.get(), 'Multi-Release': 'true' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { zipTree(it) } }
+    exclude 'module-info.class', 'META-INF/versions/**/module-info.class',
+            'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/INDEX.LIST'
+}
+
+tasks.named('build') { dependsOn javadoc }
+apply from: 'gradle/javadoc-links.gradle'

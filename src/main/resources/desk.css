@@ -1,0 +1,28 @@
+.root {
+    -fx-font-size: 13px;
+}
+
+.rate-bar, .page {
+    -fx-padding: 10 12;
+}
+
+.page {
+    -fx-spacing: 8;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+
+#status {
+    -fx-min-height: 29px;
+    -fx-padding: 4 12 7 12;
+}
+
+#status:error {
+    -fx-text-fill: #962323;
+}

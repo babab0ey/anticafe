@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_ERR">
+            <PatternLayout charset="${sys:anticafe.console.encoding:-UTF-8}" pattern="%d{HH:mm:ss} %-5level %msg%n"/>
+        </Console>
+        <RollingFile name="Journal" fileName="${sys:anticafe.logs:-logs}/anticafe.log"
+                     filePattern="${sys:anticafe.logs:-logs}/anticafe-%i.log.gz">
+            <PatternLayout charset="UTF-8" pattern="%d{ISO8601} %-5level %c{1} - %msg%n"/>
+            <Policies><SizeBasedTriggeringPolicy size="1 MB"/></Policies>
+            <DefaultRolloverStrategy max="3"/>
+        </RollingFile>
+    </Appenders>
+    <Loggers><Root level="info"><AppenderRef ref="Console"/><AppenderRef ref="Journal"/></Root></Loggers>
+</Configuration>
